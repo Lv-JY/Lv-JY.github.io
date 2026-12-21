@@ -1,63 +1,41 @@
-[Hux Blog](https://huangxuan.me)
-================================
+# LJY 的技术笔记
 
-> I never expected this to become popular.
+[访问博客](https://lv-jy.github.io/) · [文章归档](https://lv-jy.github.io/archive/) · [RSS](https://lv-jy.github.io/feed.xml)
 
-![](http://huangxuan.me/img/blog-desktop.jpg)
+记录机器人、计算机视觉和深度学习项目中的实践。博客由 Jekyll 构建，使用原生 CSS 和 JavaScript，页面无需第三方脚本或字体。
 
+## 本地预览
 
-[User Manual 👉](_doc/Manual.md)
---------------------------------------------------
-
-### Getting Started
-
-1. You will need [Ruby](https://www.ruby-lang.org/en/) and [Bundler](https://bundler.io/) to use [Jekyll](https://jekyllrb.com/). Following [Using Jekyll with Bundler](https://jekyllrb.com/tutorials/using-jekyll-with-bundler/) to fullfill the enviromental requirement.
-
-2. Installed dependencies in the `Gemfile`:
+安装 Ruby 和 Bundler 后，在仓库根目录执行以下命令。
 
 ```sh
-$ bundle install 
+bundle install
+bundle exec jekyll serve
 ```
 
-3. Serve the website (`localhost:4000` by default):
+访问 <http://localhost:4000/>。修改 `_config.yml` 后需要重启预览服务。
+
+## 发布文章
 
 ```sh
-$ bundle exec jekyll serve  # alternatively, npm start
+bundle exec rake post title="模型部署笔记" slug=model-deployment
 ```
 
-### Development (Build From Source)
+在生成的 Markdown 中填写 `subtitle`、`tags` 和正文。作者默认取自 `_config.yml`。文章有两个及以上二级标题时，阅读页会自动生成目录。已发布文章的日期和文件名决定链接，修改前请保留原有永久地址。
 
-To modify the theme, you will need [Grunt](https://gruntjs.com/). There are numbers of tasks you can find in the `Gruntfile.js`, includes minifing JavaScript, compiling `.less` to `.css`, adding banners to keep the Apache 2.0 license intact, watching for changes, etc. 
+- `index.html` 和 `about.html` 包含首页和个人介绍，项目入口在 `_includes/project.html`。
+- `archive.html` 支持 `?q=关键词&tag=标签`，正文索引由 `search.json` 在构建时生成。
+- `assets/` 存放页面样式、交互脚本和矢量插图。离线缓存仅在生产构建中注册，新增核心资源时同步更新 `sw.js`。
 
-Yes, they were inherited and are extremely old-fashioned. There is no modularization and transpilation, etc.
+## 构建与检查
 
-Critical Jekyll-related code are located in `_include/` and `_layouts/`. Most of them are [Liquid](https://github.com/Shopify/liquid/wiki) templates.
+```sh
+JEKYLL_ENV=production bundle exec jekyll build
+python3 tests/check_site.py
+```
 
-This theme uses the default code syntax highlighter of jekyll, [Rouge](http://rouge.jneen.net/), which is compatible with Pygments theme so just pick any pygments theme css (e.g. from [here](http://jwarby.github.io/jekyll-pygments-themes/languages/javascript.html) and replace the content of `highlight.less`.
+检查脚本使用 Python 3 标准库，验证站内链接、资源、搜索索引、RSS 和站点地图。推送到 `master` 后，GitHub Actions 自动构建并部署到 GitHub Pages。
 
+## 来源与许可
 
-### Interesting to know more? Checkout the [full user manual](_doc/Manual.md)!
-
-
-Other Resources
----------------
-
-Ports
-- [**Hexo**](https://github.com/Kaijun/hexo-theme-huxblog) by @kaijun
-- [**React-SSR**](https://github.com/LucasIcarus/huxpro.github.io/tree/ssr) by @LucasIcarus
-
-[Starter/Boilerplate](https://github.com/huxpro/huxblog-boilerplate)
-- Out of date. Helps wanted for updating it on par with the main repo
-
-Translation
-- [🇨🇳  中文文档（有点过时）](https://github.com/Huxpro/huxpro.github.io/blob/master/_doc/README.zh.md)
-
-
-License
--------
-
-Apache License 2.0.
-Copyright (c) 2015-present Huxpro
-
-Hux Blog is derived from [Clean Blog Jekyll Theme (MIT License)](https://github.com/BlackrockDigital/startbootstrap-clean-blog-jekyll/)
-Copyright (c) 2013-2016 Blackrock Digital LLC.
+本仓库最初 fork 自 [Hux Blog](https://github.com/Huxpro/huxpro.github.io)，已重写页面模板、样式和前端脚本。原项目由 Huxpro 按 Apache License 2.0 发布，包含来自 Clean Blog 的 MIT 许可组件。版权与许可声明见 [LICENSE](LICENSE)。

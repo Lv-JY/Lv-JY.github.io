@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none">
+  <defs>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="m0 0 48 24M0 24 48 0" stroke="#84928d" stroke-width=".7" opacity=".6"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="floor"><ellipse cx="251" cy="257" rx="244" ry="85" fill="url(#fade)"/></mask>
+    <linearGradient id="orange">
+      <stop stop-color="#ffaf68"/><stop offset=".6" stop-color="#ff672a"/><stop offset="1" stop-color="#eb4915"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#abb5b7"/><stop offset=".4" stop-color="#f8f9f5"/><stop offset=".9" stop-color="#9ca8a9"/>
+    </linearGradient>
+    <g id="joint" stroke="#202933" stroke-width="2.2">
+      <circle r="29" fill="#ff793b"/>
+      <circle r="22" fill="#364149"/>
+      <circle r="15" fill="url(#steel)"/>
+      <path d="M-7 0h14M0-7V7"/>
+      <path d="M-18-10a20 20 0 0 1 21-10" stroke="#acb4b6" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" mask="url(#floor)" d="M0 165h480v175H0z"/>
+  <g stroke="#94a19e" stroke-width="1.1">
+    <path stroke-dasharray="4 5" d="M150 34v249M88 81h325M352 52v240M56 257h352"/>
+    <path d="M65 58h14m-7-7v14m340 123h14m-7-7v14M63 210h14m-7-7v14m330 94h14m-7-7v14"/>
+    <path stroke="#f56b32" d="M300 33a103 103 0 0 1 73 72M302 26l-4 13m79 63-11 5"/>
+  </g>
+  <g fill="#899491" font-size="10" font-family="monospace" letter-spacing="1">
+    <text x="367" y="50">θ₂</text><text x="84" y="211">Z</text><text x="293" y="301">X</text>
+  </g>
+  <ellipse cx="173" cy="268" rx="96" ry="23" fill="#273c49" opacity=".13"/>
+  <g stroke="#202933" stroke-width="2.4" stroke-linejoin="round">
+    <!-- Turntable -->
+    <path d="M73 248v14c0 34 154 34 154 0v-14" fill="#39444e"/>
+    <ellipse cx="150" cy="248" rx="77" ry="24" fill="#e1e6e4"/>
+    <path d="M91 246c0 25 118 25 118 0l-12-32h-94z" fill="url(#steel)"/>
+    <ellipse cx="150" cy="214" rx="47" ry="15" fill="#3b4851"/>
+    <path d="M103 216v-17h94v17c-7 16-84 16-94 0Z" fill="url(#orange)"/>
+    <ellipse cx="150" cy="199" rx="47" ry="14" fill="#ffad72"/>
+    <!-- Cable bundle -->
+    <path d="M144 185C52 131 68 72 135 76s91-73 156 25" stroke-width="9"/>
+    <path d="M144 185C52 131 68 72 135 76s91-73 156 25" stroke="#747f83" stroke-width="2"/>
+    <!-- Shoulder to elbow -->
+    <path d="m123 196-20-96 30-27 50 105-2 22Z" fill="#923518"/>
+    <path d="m119 189-12-87q-5-32 28-38l18-4 45 112-25 26Z" fill="#ffb379"/>
+    <path d="m138 186-13-92 50-10 23 89q7 24-22 33-28 5-38-20Z" fill="url(#orange)"/>
+    <path d="m146 119 8 30m1-32 8 30m1-32 8 30" stroke-width="3"/>
+    <use href="#joint" transform="translate(168 180) scale(.87)"/>
+    <!-- Upper link -->
+    <path d="m125 73 15-18 142-16 24 8-5 32-153 29Z" fill="#ffb079"/>
+    <path d="m144 68 159-21 1 46-146 23Z" fill="url(#orange)"/>
+    <path d="m178 97 91-13 6 11-100 16Z" fill="#bd3b12"/>
+    <path d="m206 73-7 16m15-17-7 16m15-17-7 16" stroke-width="4"/>
+    <use href="#joint" transform="translate(151 90) scale(1.13)"/>
+    <!-- Wrist -->
+    <path d="m281 82 15-39 24 7 44 78-13 21-23-7Z" fill="#ffa866"/>
+    <path d="m296 89 29-30 45 73-29 17Z" fill="url(#orange)"/>
+    <path d="m331 105 15 23" stroke-width="5"/>
+    <use href="#joint" transform="translate(305 71) scale(.89)"/>
+    <path d="M331 140h42v23h-42Z" fill="url(#steel)"/>
+    <use href="#joint" transform="translate(352 140) scale(.69)"/>
+    <!-- Parallel gripper -->
+    <rect x="321" y="162" width="62" height="14" rx="3" fill="#44525c"/>
+    <path d="M328 176h11v9l-18 14v17h-10v-22l17-14Zm48 0h-11v9l18 14v17h10v-22l-17-14Z" fill="url(#steel)"/>
+    <path d="M321 207v14m62-14v14" stroke-width="6"/>
+    <path d="m316 263 36-17 36 17-36 17Z" fill="#45535e" opacity=".16" stroke="none"/>
+    <path d="m326 204 26-13 26 13v30l-26 13-26-13Z" fill="#ff762f"/>
+    <path d="m326 204 26 13 26-13-26-13Z" fill="#ffb070"/>
+    <path d="M352 217v30l26-13v-30Z" fill="#db461b"/>
+  </g>
+  <path d="M300 217v21h19m86-21v21h-19m-86-34v-21h16m89 21v-21h-16" stroke="#ff672a" stroke-width="2"/>
+</svg>

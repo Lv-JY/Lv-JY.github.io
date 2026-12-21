@@ -1,46 +1,26 @@
 ---
-layout: page
-description: "「离开世界之前 一切都是过程」"
+layout: default
 ---
+<section class="hero">
+  <div>
+    <p class="label">Robotics &amp; Computer Vision</p>
+    <h1>你好，我是 <strong>{{ site.author }}</strong><span>。</span></h1>
+    <p class="intro">我关注机器人的感知与控制，也在这里记录视觉实验、模型部署和日常开发经验。</p>
+    <div class="actions">
+      <a class="primary" href="{{ '/about/' | relative_url }}">关于我 <span>→</span></a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
+    </div>
+  </div>
+  <img src="{{ '/assets/arm.svg' | relative_url }}" alt="机械臂正在夹取一个橙色方块" width="480" height="340">
+</section>
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate:300 }}
-            {% else %}
-                {{ post.content | strip_html | truncate:200 }}
-            {% endif %}
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
+<div class="section-head">
+  <h2>最新文章</h2>
+  <a href="{{ '/archive/' | relative_url }}">全部文章 →</a>
 </div>
-<hr>
+{% for post in site.posts limit:5 %}
+  {% include entry.html %}
 {% endfor %}
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+<div class="section-head"><h2>个人项目</h2></div>
+{% include project.html %}

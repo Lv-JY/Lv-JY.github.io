@@ -1,22 +1,23 @@
 ---
-layout: page
-title: "About"
-description: "「一个热爱技术的程序员」"
-header-img: "img/bg-me-2022.jpg"
-header-mask: 0.3
-multilingual: true
+layout: default
+title: 关于我
+permalink: /about/
 ---
-
-{% include multilingual-sel.html %}
-
-<!-- Chinese Version -->
-<div class="zh post-container">
-    {% capture about_zh %}{% include about/zh.md %}{% endcapture %}
-    {{ about_zh | markdownify }}
-</div>
-
-<!-- English Version -->
-<div class="en post-container">
-    {% capture about_en %}{% include about/en.md %}{% endcapture %}
-    {{ about_en | markdownify }}
-</div>
+<article class="prose about">
+  <p class="label">About me</p>
+  <h1>我是 {{ site.author }}<span>。</span></h1>
+  <p>我对机器人和计算机视觉感兴趣。做项目时，我尤其关心两个问题：机器人如何根据传感器数据做出动作？训练好的模型怎样才能在设备上稳定运行？</p>
+  <h2>我做过的探索</h2>
+  <h3>四足机器人与环境感知</h3>
+  <p>在四足机器人配送项目中，我用 ROS 和 Gazebo 做仿真，结合激光雷达、惯性测量单元和相机数据，研究机器人怎样在复杂地形上行走和避障。</p>
+  <h3>工业视觉与模型部署</h3>
+  <p>我用 YOLOv8 做过金属表面缺陷检测，重点关注细小缺陷的识别，也尝试用 TensorRT 加速推理。关于训练环境的选择和部署流程，我整理了一篇<a href="{% post_url 2024/2024-04-23-gpu-rental-training-deployment-guide %}">云端 GPU 使用指南</a>。</p>
+  <h2>平时写的工具</h2>
+  <p>我也会用 Python、Flask 和 Vue.js 做实用的小工具。最近的一个例子是<a href="https://github.com/{{ site.github_username }}/xianyu-auto-monitor">闲鱼蹲货助手</a>，用来跟踪感兴趣的二手商品和价格变化。</p>
+  <h2>联系我</h2>
+  <p><a href="https://github.com/{{ site.github_username }}">GitHub · {{ site.github_username }}</a>　<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  <details lang="en">
+    <summary>About me in English</summary>
+    <p>Hi, I’m {{ site.author }}. I work on robotics and computer vision, from quadruped simulation with ROS and Gazebo to surface defect detection with YOLOv8 and inference with TensorRT. I also build small Python tools for everyday tasks.</p>
+  </details>
+</article>
