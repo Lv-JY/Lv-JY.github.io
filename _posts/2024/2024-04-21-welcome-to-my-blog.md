@@ -20,4 +20,4 @@ tags: [机器人, 计算机视觉, 随笔]
 
 ## Welcome to my blog
 
-I’m {{ site.author }}. I write about what happens when robotics and vision projects leave the simulator or the training machine. Expect notes on quadruped robots, industrial inspection, model deployment and small tools I build along the way.
+I’m {{ site.author }} ({{ site.initials }}). I write about what happens when robotics and vision projects leave the simulator or the training machine. Expect notes on quadruped robots, industrial inspection, model deployment and small tools I build along the way.

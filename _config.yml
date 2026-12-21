@@ -1,8 +1,9 @@
-title: LJY 的研究与技术笔记
-author: LJY
+title: 吕峻宇的研究与技术笔记
+author: 吕峻宇
+initials: LJY
 github_username: Lv-JY
 email: 1192890884@qq.com
-description: LJY 的个人主页，记录四足机器人、工业视觉、模型部署和开源工具开发。
+description: 吕峻宇的个人主页。国科大杭州高等研究院人工智能专业硕士研究生，记录多模态图像融合、机器人感知与工程实践。
 url: https://lv-jy.github.io
 baseurl: ""
 timezone: Asia/Shanghai

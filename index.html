@@ -3,11 +3,11 @@ layout: default
 ---
 <section class="hero">
   <div>
-    <p class="label">Robotics &amp; Computer Vision</p>
-    <h1>你好，我是 <strong>{{ site.author }}</strong><span>。</span></h1>
-    <p class="intro">我做过四足机器人的运动控制和金属表面缺陷检测。这里记录我在仿真、视觉模型部署和工具开发中遇到的问题。</p>
+    <p class="label">Artificial Intelligence · Computer Vision</p>
+    <h1>你好，我是<strong>{{ site.author }}</strong><span>。</span></h1>
+    <p class="intro">我本科毕业于温州大学，现就读于{{ site.data.profile.education.first.school }}，是{{ site.data.profile.education.first.program }}{{ site.data.profile.education.first.period }}学生。我关注多模态图像融合与机器人感知。</p>
     <div class="actions">
-      <a class="primary" href="{{ '/about/' | relative_url }}#research">研究方向 <span>→</span></a>
+      <a class="primary" href="{{ '/about/' | relative_url }}">关于我 <span>→</span></a>
       <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
     </div>
   </div>
@@ -24,6 +24,6 @@ layout: default
   <h2>最新文章</h2>
   <a href="{{ '/archive/' | relative_url }}">全部文章 →</a>
 </div>
-{% for post in site.posts limit:5 %}
+{% for post in site.posts limit:6 %}
   {% include entry.html %}
 {% endfor %}

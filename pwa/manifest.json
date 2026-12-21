@@ -3,7 +3,7 @@ layout: null
 ---
 {
   "name": {{ site.title | jsonify }},
-  "short_name": "{{ site.author }} Blog",
+  "short_name": "{{ site.initials }} Blog",
   "description": {{ site.description | jsonify }},
   "lang": "zh-CN",
   "start_url": "../",

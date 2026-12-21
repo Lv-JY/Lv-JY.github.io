@@ -1,8 +1,8 @@
-# LJY 的研究与技术笔记
+# 吕峻宇的研究与技术笔记
 
 [访问博客](https://lv-jy.github.io/) · [项目作品集](https://lv-jy.github.io/projects/) · [研究方向](https://lv-jy.github.io/about/#research) · [文章归档](https://lv-jy.github.io/archive/) · [RSS](https://lv-jy.github.io/feed.xml)
 
-记录机器人、计算机视觉和深度学习项目中的实践。博客由 Jekyll 构建，使用原生 CSS 和 JavaScript，页面无需第三方脚本或字体。
+我本科毕业于温州大学，现就读于国科大杭州高等研究院人工智能专业。这里记录我在多模态图像融合、机器人感知和软件开发中的实践。博客由 Jekyll 构建，使用原生 CSS 和 JavaScript，页面无需第三方脚本或字体。
 
 ## 本地预览
 
@@ -19,7 +19,7 @@ bundle exec jekyll serve
 
 - 在 `_data/projects.yml` 维护项目简介、技术栈、实践记录和下一步计划。项目的 `id` 决定详情页锚点，首页与作品集共用这份数据。配图在 `_includes/diagram.html` 中按 ID 选择。
 - 在文章的 YAML 头部添加 `project: quadruped` 等项目 ID，文章会出现在对应项目下。
-- 教育经历和论文由 `_data/profile.yml` 管理。列表为空时不展示栏目。每条教育经历填写 `school`、`program`、`period`，每篇论文填写 `title`、`authors`、`venue`、`year`，可加 `url` 指向论文原文。仅填写已确认且适合公开的信息。
+- 教育经历和论文由 `_data/profile.yml` 管理。列表为空时不展示栏目。每条教育经历填写 `school`、`program` 和可选的 `period`，每篇论文填写 `title`、`authors`、`venue`、`year`，可加 `url` 指向论文原文。仅填写已确认且适合公开的信息。
 
 ## 发布文章
 

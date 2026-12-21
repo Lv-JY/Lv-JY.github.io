@@ -1,14 +1,15 @@
 ---
 layout: default
 title: 关于我
-description: LJY 的研究兴趣、项目实践和联系方式，关注机器人感知与控制、工业视觉和边缘推理。
+description: 吕峻宇，本科毕业于温州大学，现就读于国科大杭州高等研究院人工智能专业。研究兴趣包括多模态图像融合与机器人感知。
 permalink: /about/
 ---
 {% assign profile = site.data.profile %}
 <article class="prose about">
   <p class="label">About me</p>
   <h1>我是 {{ site.author }}<span>。</span></h1>
-  <p>我喜欢把代码放到真实的设备上跑一跑。仿真里走得很稳的四足机器人，背上货物还能顺利上坡吗？照片里看得清的划痕，缩到模型的输入尺寸后还能被识别吗？这两个问题，分别来自我做过的配送机器人和工业视觉项目。</p>
+  <p>我本科毕业于温州大学，目前在{{ profile.education.first.school }}攻读人工智能硕士学位，今年研一。</p>
+  <p>我最近在做多模态图像融合实验。把红外和可见光图像放在一起看，一眼就能发现它们各自擅长捕捉的细节。让我更好奇的是，融合后人眼觉得更清楚的地方，模型也能认得更准吗？</p>
   <p>我把项目中遇到的问题写成<a href="{{ '/archive/' | relative_url }}">技术笔记</a>。如果你想先看我做过什么，可以从<a href="{{ '/projects/' | relative_url }}">项目作品集</a>开始。</p>
 
   {% if profile.education.size > 0 %}
@@ -16,13 +17,16 @@ permalink: /about/
     <h2>教育经历</h2>
     {% for item in profile.education %}
       <h3>{{ item.school | escape }}</h3>
-      <p>{{ item.program | escape }} · {{ item.period | escape }}</p>
+      <p>{{ item.program | escape }}{% if item.period %} · {{ item.period | escape }}{% endif %}</p>
     {% endfor %}
   </section>
   {% endif %}
 
   <section id="research">
     <h2>研究方向</h2>
+    <h3>多模态图像融合</h3>
+    <p>在复现 CDDFuse 的过程中，我从输入图像配对、空间对齐和结果检查入手。我想比较融合前后同一片区域的识别结果，看看哪些细节得到了保留，哪些地方反而更容易误判。</p>
+    <p><a href="{% post_url 2026/2026-12-21-fusion-pairs %}">阅读复现笔记 →</a></p>
     <h3>机器人感知与运动控制</h3>
     <p>在<a href="{{ '/projects/' | relative_url }}#quadruped">四足机器人配送项目</a>中，我用 ROS 和 Gazebo 做仿真。现在我更想弄清楚，当机器人在斜坡上俯仰、转弯时，如何结合激光雷达、相机和惯性测量数据，让机器人及时绕开障碍物。</p>
     <h3>工业视觉与边缘推理</h3>
@@ -47,6 +51,7 @@ permalink: /about/
   <p><a href="https://github.com/{{ site.github_username }}">GitHub · {{ site.github_username }}</a>　<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   <details lang="en">
     <summary>About me in English</summary>
-    <p>Hi, I’m {{ site.author }}. I’ve worked on quadruped delivery robots in ROS and Gazebo and on metal surface inspection using YOLOv8 and TensorRT. I’m interested in how robots combine sensor readings on uneven ground and how image resolution affects detection of small defects. I also build Python tools for everyday tasks.</p>
+    <p>Hi, I’m {{ site.author }} ({{ site.initials }}). I’m a first-year master’s student in Artificial Intelligence at the Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences. I completed my undergraduate studies at Wenzhou University.</p>
+    <p>I’m exploring how combining infrared and visible images affects recognition. I’ve worked on quadruped delivery robots in ROS and Gazebo and on metal surface inspection using YOLOv8 and TensorRT. I’m interested in how robots combine sensor readings on uneven ground and how image resolution affects detection of small defects. I also build Python tools for everyday tasks.</p>
   </details>
 </article>

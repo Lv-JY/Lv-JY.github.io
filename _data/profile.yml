@@ -1,5 +1,9 @@
-# 仅填写已确认且可公开的信息。空列表对应的栏目会自动隐藏。
-# 教育经历的字段为 school、program、period。
-education: []
+# 教育经历按时间倒序排列，period 可省略。
+education:
+  - school: 国科大杭州高等研究院
+    program: 人工智能专业
+    period: 硕士一年级
+  - school: 温州大学
+    program: 本科
 # 论文的字段为 title、authors、venue、year、url（可选）。
 publications: []
