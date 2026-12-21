@@ -7,7 +7,7 @@ const prefix = 'ljy-blog-' + self.registration.scope + '-';
 const version = prefix + '{{ site.time | date: "%s" }}';
 const offline = new URL('offline.html', self.registration.scope).href;
 const shell = [
-  './', 'archive/', 'about/', 'offline.html', 'assets/site.css', 'assets/site.js',
+  './', 'archive/', 'about/', 'projects/', 'offline.html', 'assets/site.css', 'assets/site.js',
   'assets/arm.svg', 'assets/mark.svg', 'search.json', 'pwa/manifest.json',
   'pwa/icons/192.png', 'pwa/icons/512.png'
 ].map(path => new URL(path, self.registration.scope).href);

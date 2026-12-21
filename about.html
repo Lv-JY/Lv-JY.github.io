@@ -1,23 +1,52 @@
 ---
 layout: default
 title: 关于我
+description: LJY 的研究兴趣、项目实践和联系方式，关注机器人感知与控制、工业视觉和边缘推理。
 permalink: /about/
 ---
+{% assign profile = site.data.profile %}
 <article class="prose about">
   <p class="label">About me</p>
   <h1>我是 {{ site.author }}<span>。</span></h1>
-  <p>我对机器人和计算机视觉感兴趣。做项目时，我尤其关心两个问题：机器人如何根据传感器数据做出动作？训练好的模型怎样才能在设备上稳定运行？</p>
-  <h2>我做过的探索</h2>
-  <h3>四足机器人与环境感知</h3>
-  <p>在四足机器人配送项目中，我用 ROS 和 Gazebo 做仿真，结合激光雷达、惯性测量单元和相机数据，研究机器人怎样在复杂地形上行走和避障。</p>
-  <h3>工业视觉与模型部署</h3>
-  <p>我用 YOLOv8 做过金属表面缺陷检测，重点关注细小缺陷的识别，也尝试用 TensorRT 加速推理。关于训练环境的选择和部署流程，我整理了一篇<a href="{% post_url 2024/2024-04-23-gpu-rental-training-deployment-guide %}">云端 GPU 使用指南</a>。</p>
-  <h2>平时写的工具</h2>
-  <p>我也会用 Python、Flask 和 Vue.js 做实用的小工具。最近的一个例子是<a href="https://github.com/{{ site.github_username }}/xianyu-auto-monitor">闲鱼蹲货助手</a>，用来跟踪感兴趣的二手商品和价格变化。</p>
+  <p>我喜欢把代码放到真实的设备上跑一跑。仿真里走得很稳的四足机器人，背上货物还能顺利上坡吗？照片里看得清的划痕，缩到模型的输入尺寸后还能被识别吗？这两个问题，分别来自我做过的配送机器人和工业视觉项目。</p>
+  <p>我把项目中遇到的问题写成<a href="{{ '/archive/' | relative_url }}">技术笔记</a>。如果你想先看我做过什么，可以从<a href="{{ '/projects/' | relative_url }}">项目作品集</a>开始。</p>
+
+  {% if profile.education.size > 0 %}
+  <section id="education">
+    <h2>教育经历</h2>
+    {% for item in profile.education %}
+      <h3>{{ item.school | escape }}</h3>
+      <p>{{ item.program | escape }} · {{ item.period | escape }}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section id="research">
+    <h2>研究方向</h2>
+    <h3>机器人感知与运动控制</h3>
+    <p>在<a href="{{ '/projects/' | relative_url }}#quadruped">四足机器人配送项目</a>中，我用 ROS 和 Gazebo 做仿真。现在我更想弄清楚，当机器人在斜坡上俯仰、转弯时，如何结合激光雷达、相机和惯性测量数据，让机器人及时绕开障碍物。</p>
+    <h3>工业视觉与边缘推理</h3>
+    <p>做<a href="{{ '/projects/' | relative_url }}#inspection">金属表面缺陷检测</a>时，我用过 YOLOv8 和 TensorRT。我关心同一个模型在不同输入尺寸下会漏掉哪些缺陷，以及为了保留细节，设备需要多花多少时间处理一张图。</p>
+  </section>
+
+  {% if profile.publications.size > 0 %}
+  <section id="publications">
+    <h2>论文与成果</h2>
+    {% for paper in profile.publications %}
+      <h3>{% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.title | escape }} ↗</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+      <p>{{ paper.authors | escape }}<br><em>{{ paper.venue | escape }}</em> · {{ paper.year | escape }}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <h2>研究之外</h2>
+  <p>我也喜欢用 Python 解决日常的小麻烦。比如，想找一台合适的二手小主机时，可以用我写的<a href="{{ '/projects/' | relative_url }}#monitor">闲鱼蹲货助手</a>代替手动刷新。写这个工具时，最有意思的问题之一是怎样让它少打扰人。</p>
+
   <h2>联系我</h2>
+  <p>如果你也在做机器人仿真、工业检测，或者想交流开源工具的实现，欢迎给我写信。</p>
   <p><a href="https://github.com/{{ site.github_username }}">GitHub · {{ site.github_username }}</a>　<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   <details lang="en">
     <summary>About me in English</summary>
-    <p>Hi, I’m {{ site.author }}. I work on robotics and computer vision, from quadruped simulation with ROS and Gazebo to surface defect detection with YOLOv8 and inference with TensorRT. I also build small Python tools for everyday tasks.</p>
+    <p>Hi, I’m {{ site.author }}. I’ve worked on quadruped delivery robots in ROS and Gazebo and on metal surface inspection using YOLOv8 and TensorRT. I’m interested in how robots combine sensor readings on uneven ground and how image resolution affects detection of small defects. I also build Python tools for everyday tasks.</p>
   </details>
 </article>

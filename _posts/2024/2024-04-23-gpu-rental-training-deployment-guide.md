@@ -1,5 +1,6 @@
 ---
 layout: post
+project: inspection
 title: 深度学习实战：从租用 GPU 到模型部署
 subtitle: 如何选择云端 GPU、配置训练环境、保存模型并部署推理服务。
 date: 2024-04-21

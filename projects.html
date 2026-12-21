@@ -1,0 +1,45 @@
+---
+layout: default
+title: 项目作品集
+description: 四足机器人配送、金属表面缺陷检测和开源工具的项目记录与实验思路。
+permalink: /projects/
+---
+<header class="portfolio-heading">
+  <p class="label">Selected projects</p>
+  <h1>项目作品集</h1>
+  <nav aria-label="项目索引">
+    {% for project in site.data.projects %}<a href="#{{ project.id }}">{{ project.title }}</a>{% endfor %}
+  </nav>
+</header>
+{% for project in site.data.projects %}
+<article id="{{ project.id }}" class="case">
+  <header>
+    <p class="label">{{ project.field }}</p>
+    <h2>{{ project.title }}</h2>
+    {% include diagram.html id=project.id %}
+    <p class="tools">{{ project.tools | join: ' · ' }}</p>
+  </header>
+  <div class="prose">
+    <h3>{{ project.question }}</h3>
+    <p>{{ project.work }}</p>
+    {% if project.id == 'inspection' %}
+      <div class="experiment">
+        <label for="resolution">模型输入宽度</label>
+        <select id="resolution" disabled>
+          <option>320</option><option selected>640</option><option>960</option><option>1280</option>
+        </select> px
+        <p>假设原图宽 1920 px，划痕宽 3 px。按宽度等比缩放后，划痕的理论宽度为 <output for="resolution" id="scratch">1</output> px。</p>
+        <small>这是几何换算示例，无法据此判断模型能否检出划痕。</small>
+      </div>
+    {% endif %}
+    <h3>下一步想验证的问题</h3>
+    <p>{{ project.next }}</p>
+    <div class="references">
+      {% if project.repo %}<a href="https://github.com/{{ site.github_username }}/{{ project.repo }}">源代码 ↗</a>{% endif %}
+      {% for post in site.posts %}
+        {% if post.project == project.id %}<a href="{{ post.url | relative_url }}">{{ post.title }} →</a>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</article>
+{% endfor %}

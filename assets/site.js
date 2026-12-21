@@ -91,3 +91,12 @@ const worker = document.currentScript.dataset.worker;
 if (worker && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register(worker).catch(error => console.warn('离线功能不可用', error));
 }
+
+const resolution = document.querySelector('#resolution');
+if (resolution) {
+  const width = document.querySelector('#scratch');
+  resolution.disabled = false;
+  const calculate = () => { width.value = 3 * Number(resolution.value) / 1920; };
+  resolution.addEventListener('change', calculate);
+  calculate();
+}

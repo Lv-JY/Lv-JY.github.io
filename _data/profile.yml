@@ -1,0 +1,5 @@
+# 仅填写已确认且可公开的信息。空列表对应的栏目会自动隐藏。
+# 教育经历的字段为 school、program、period。
+education: []
+# 论文的字段为 title、authors、venue、year、url（可选）。
+publications: []

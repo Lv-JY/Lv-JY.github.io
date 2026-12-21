@@ -5,14 +5,20 @@ layout: default
   <div>
     <p class="label">Robotics &amp; Computer Vision</p>
     <h1>你好，我是 <strong>{{ site.author }}</strong><span>。</span></h1>
-    <p class="intro">我关注机器人的感知与控制，也在这里记录视觉实验、模型部署和日常开发经验。</p>
+    <p class="intro">我做过四足机器人的运动控制和金属表面缺陷检测。这里记录我在仿真、视觉模型部署和工具开发中遇到的问题。</p>
     <div class="actions">
-      <a class="primary" href="{{ '/about/' | relative_url }}">关于我 <span>→</span></a>
+      <a class="primary" href="{{ '/about/' | relative_url }}#research">研究方向 <span>→</span></a>
       <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
     </div>
   </div>
   <img src="{{ '/assets/arm.svg' | relative_url }}" alt="机械臂正在夹取一个橙色方块" width="480" height="340">
 </section>
+
+<div class="section-head">
+  <h2>精选项目</h2>
+  <a href="{{ '/projects/' | relative_url }}">项目详情 →</a>
+</div>
+<div class="projects">{% include project.html %}</div>
 
 <div class="section-head">
   <h2>最新文章</h2>
@@ -21,6 +27,3 @@ layout: default
 {% for post in site.posts limit:5 %}
   {% include entry.html %}
 {% endfor %}
-
-<div class="section-head"><h2>个人项目</h2></div>
-{% include project.html %}

@@ -32,10 +32,11 @@
   <a class="skip" href="#main">跳到正文</a>
   <header class="bar wrap">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/mark.svg' | relative_url }}" width="34" height="34" alt="">{{ site.author }}<span>Blog</span>
+      <img src="{{ '/assets/mark.svg' | relative_url }}" width="34" height="34" alt="">{{ site.author }}
     </a>
     <nav aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>项目</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>归档</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
       <a href="{{ '/archive/#search' | relative_url }}" aria-label="搜索文章" title="搜索文章">
