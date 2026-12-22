@@ -1,0 +1,66 @@
+---
+layout: default
+permalink: /research/
+title: 多模态图像融合
+description: 吕峻宇的图像融合研究笔记。用西湖插画动手观察配准误差，从 CDDFuse 输入配对到像素级结果分析。
+---
+<header class="page-head">
+  <p class="label">Research</p>
+  <h1>多模态图像融合</h1>
+  <p class="lead">一条只有几个像素宽的河道，在可见光（RGB）和近红外（NIR）影像里错开了一点，融合后还能认得出来吗？我从两张图能否对齐开始，研究图像融合对水体提取的影响。</p>
+</header>
+<section class="lab" id="alignment" aria-labelledby="lab-title">
+  <div class="stage">
+    <img id="day" src="{{ '/assets/art/westlake-small.webp' | relative_url }}" width="768" height="512" alt="塔檐、山脊和小舟清晰可见的西湖日景插画">
+    <img id="night" src="{{ '/assets/art/night-small.webp' | relative_url }}" alt="" hidden>
+    <canvas width="736" height="512" hidden aria-label="西湖插画叠加结果，可用旁边的滑块调整错位与叠加比例" role="img"></canvas>
+    <button id="zoom" type="button" aria-pressed="false" hidden>放大塔檐</button>
+  </div>
+  <div class="lab-copy">
+    <p class="label">互动实验</p>
+    <h2 id="lab-title">塔檐为什么有了重影？</h2>
+    <p>把一幅日景复制一份，向右平移 8 像素后等比例叠加。把偏移调回 0，看看塔檐和船篷有什么变化。</p>
+    <form id="blend" hidden>
+      <fieldset>
+        <legend>图像组合</legend>
+        <label><input type="radio" name="pair" value="same" checked><span>同图平移</span></label>
+        <label><input type="radio" name="pair" value="night"><span>日夜叠加</span></label>
+      </fieldset>
+      <label for="offset">水平偏移 <output id="dx" for="offset">+8 px</output></label>
+      <input type="range" id="offset" min="-16" max="16" value="8">
+      <label for="weight">第二幅图的权重 <output id="mix" for="weight">50%</output></label>
+      <input type="range" id="weight" min="0" max="100" value="50">
+      <div class="lab-actions">
+        <button type="button" id="align">偏移归零</button>
+        <button type="reset">恢复初始值</button>
+      </div>
+    </form>
+    <p id="lab-message" role="status">当两张相同的图完全对齐时，改变权重不会改变结果。</p>
+  </div>
+</section>
+<p class="caption">演示使用两幅 AI 生成的西湖插画。像素偏移以 768 像素宽的输入为准，左右各裁去 16 像素以排除空白边缘。这里没有使用真实红外数据或模型输出。</p>
+<a class="more lab-note" href="{% post_url 2026/2026-12-22-river-shift %}">把偏移换算成河道的重叠率 {% include icon.html name='arrow' %}</a>
+<section class="path" aria-labelledby="path-title">
+  <div class="section-head"><h2 id="path-title">从输入到评估</h2></div>
+  <div class="steps">
+    <article>
+      <p class="label">01 / 输入检查</p>
+      <h3>两张图拍的是同一处吗？</h3>
+      <p>复现 CDDFuse 时，我先核对文件名和采集顺序，再检查画面四角的固定结构。文件数量相同，仍可能配错一帧。</p>
+      <a class="more" href="{% post_url 2026/2026-12-21-fusion-pairs %}">图像配对笔记 {% include icon.html name='arrow' %}</a>
+    </article>
+    <article>
+      <p class="label">02 / 加权融合</p>
+      <h3>重叠的像素怎样取值？</h3>
+      <p>两幅图各占一半权重时，输出像素就是两者的平均值。换成多帧拼接，每个位置还要单独检查有效帧数和权重之和。</p>
+      <a class="more" href="{% post_url 2026/2026-12-21-strip-stitching %}">算一次加权平均 {% include icon.html name='arrow' %}</a>
+    </article>
+    <article>
+      <p class="label">03 / 结果分析</p>
+      <h3>平均分提高，哪里反而变差？</h3>
+      <p>把融合前后的预测与同一份标注逐像素对照。除了看总分，我也想知道哪些区域得到了修正，哪些原本正确的地方出现了误判。</p>
+      <a class="more" href="{% post_url 2026/2026-12-22-fusion-errors %}">对照两张预测图 {% include icon.html name='arrow' %}</a>
+    </article>
+  </div>
+</section>
+<script defer src="{{ '/assets/lab.js' | relative_url }}"></script>

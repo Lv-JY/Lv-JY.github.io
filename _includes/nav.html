@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.initials }} · {{ site.author }}的首页">
+      <img src="{{ '/assets/mark.svg' | relative_url }}" width="35" height="35" alt="">{{ site.initials }}
+    </a>
+    <nav aria-label="主导航">
+      {% for item in site.data.navigation %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.layout == 'post' and item.url == '/archive/' %} aria-current="location"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="utilities">
+      <a href="{{ '/archive/#search' | relative_url }}" id="open-search" title="搜索文章（/）" aria-label="搜索文章" aria-keyshortcuts="/">{% include icon.html name='search' %}</a>
+      <button type="button" id="theme" aria-label="深色模式" title="切换明暗模式" hidden>
+        <span class="moon">{% include icon.html name='moon' %}</span>
+        <span class="sun">{% include icon.html name='sun' %}</span>
+      </button>
+    </div>
+  </div>
+</header>

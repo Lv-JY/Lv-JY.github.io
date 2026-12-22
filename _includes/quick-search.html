@@ -1,0 +1,10 @@
+<dialog id="quick-search" aria-label="搜索文章">
+  <form action="{{ '/archive/' | relative_url }}" role="search">
+    {% include icon.html name='search' %}
+    <input type="search" name="q" aria-label="输入搜索词" placeholder="搜索标题、标签或正文…" autocomplete="off" autofocus>
+    <button type="button" aria-label="关闭搜索">{% include icon.html name='close' %}</button>
+  </form>
+  <p role="status"></p>
+  <ul></ul>
+  <a class="all-results" href="{{ '/archive/' | relative_url }}">浏览文章归档 {% include icon.html name='arrow' %}</a>
+</dialog>

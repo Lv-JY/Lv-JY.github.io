@@ -1,8 +1,10 @@
 {% for project in site.data.projects %}
   <a class="project" href="{{ '/projects/' | relative_url }}#{{ project.id }}">
     {% include diagram.html id=project.id %}
-    <span class="label">{{ project.field }}</span>
-    <h3>{{ project.title }} <span aria-hidden="true">↗</span></h3>
-    <p>{{ project.summary }}</p>
+    <div>
+      <h3>{{ project.title | escape }}</h3>
+      <p>{{ project.tools | slice: 0, 3 | join: ' · ' | escape }}</p>
+    </div>
+    {% include icon.html name="arrow" %}
   </a>
 {% endfor %}

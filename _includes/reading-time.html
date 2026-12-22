@@ -1,0 +1,3 @@
+{%- assign length = include.body | strip_html | normalize_whitespace | size -%}
+{%- assign minutes = length | plus: 349 | divided_by: 350 | at_least: 1 -%}
+约 {{ minutes }} 分钟

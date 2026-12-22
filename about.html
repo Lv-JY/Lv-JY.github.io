@@ -5,53 +5,58 @@ description: 吕峻宇，本科毕业于温州大学，现就读于国科大杭�
 permalink: /about/
 ---
 {% assign profile = site.data.profile %}
-<article class="prose about">
-  <p class="label">About me</p>
-  <h1>我是 {{ site.author }}<span>。</span></h1>
-  <p>我本科毕业于温州大学，目前在{{ profile.education.first.school }}攻读人工智能硕士学位，今年研一。</p>
-  <p>我最近在做多模态图像融合实验。把红外和可见光图像放在一起看，一眼就能发现它们各自擅长捕捉的细节。让我更好奇的是，融合后人眼觉得更清楚的地方，模型也能认得更准吗？</p>
-  <p>我把项目中遇到的问题写成<a href="{{ '/archive/' | relative_url }}">技术笔记</a>。如果你想先看我做过什么，可以从<a href="{{ '/projects/' | relative_url }}">项目作品集</a>开始。</p>
-
-  {% if profile.education.size > 0 %}
-  <section id="education">
-    <h2>教育经历</h2>
-    {% for item in profile.education %}
-      <h3>{{ item.school | escape }}</h3>
-      <p>{{ item.program | escape }}{% if item.period %} · {{ item.period | escape }}{% endif %}</p>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  <section id="research">
-    <h2>研究方向</h2>
-    <h3>多模态图像融合</h3>
-    <p>在复现 CDDFuse 的过程中，我从输入图像配对、空间对齐和结果检查入手。我想比较融合前后同一片区域的识别结果，看看哪些细节得到了保留，哪些地方反而更容易误判。</p>
-    <p><a href="{% post_url 2026/2026-12-21-fusion-pairs %}">阅读复现笔记 →</a></p>
-    <h3>机器人感知与运动控制</h3>
-    <p>在<a href="{{ '/projects/' | relative_url }}#quadruped">四足机器人配送项目</a>中，我用 ROS 和 Gazebo 做仿真。现在我更想弄清楚，当机器人在斜坡上俯仰、转弯时，如何结合激光雷达、相机和惯性测量数据，让机器人及时绕开障碍物。</p>
-    <h3>工业视觉与边缘推理</h3>
-    <p>做<a href="{{ '/projects/' | relative_url }}#inspection">金属表面缺陷检测</a>时，我用过 YOLOv8 和 TensorRT。我关心同一个模型在不同输入尺寸下会漏掉哪些缺陷，以及为了保留细节，设备需要多花多少时间处理一张图。</p>
-  </section>
-
-  {% if profile.publications.size > 0 %}
-  <section id="publications">
-    <h2>论文与成果</h2>
-    {% for paper in profile.publications %}
-      <h3>{% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.title | escape }} ↗</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
-      <p>{{ paper.authors | escape }}<br><em>{{ paper.venue | escape }}</em> · {{ paper.year | escape }}</p>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  <h2>研究之外</h2>
-  <p>我也喜欢用 Python 解决日常的小麻烦。比如，想找一台合适的二手小主机时，可以用我写的<a href="{{ '/projects/' | relative_url }}#monitor">闲鱼蹲货助手</a>代替手动刷新。写这个工具时，最有意思的问题之一是怎样让它少打扰人。</p>
-
-  <h2>联系我</h2>
-  <p>如果你也在做机器人仿真、工业检测，或者想交流开源工具的实现，欢迎给我写信。</p>
-  <p><a href="https://github.com/{{ site.github_username }}">GitHub · {{ site.github_username }}</a>　<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-  <details lang="en">
-    <summary>About me in English</summary>
-    <p>Hi, I’m {{ site.author }} ({{ site.initials }}). I’m a first-year master’s student in Artificial Intelligence at the Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences. I completed my undergraduate studies at Wenzhou University.</p>
-    <p>I’m exploring how combining infrared and visible images affects recognition. I’ve worked on quadruped delivery robots in ROS and Gazebo and on metal surface inspection using YOLOv8 and TensorRT. I’m interested in how robots combine sensor readings on uneven ground and how image resolution affects detection of small defects. I also build Python tools for everyday tasks.</p>
-  </details>
+<article class="profile">
+  <header class="page-head">
+    <p class="label">About me</p>
+    <h1>{{ site.author }}<span>。</span></h1>
+    <p class="lead">我本科毕业于温州大学，目前在{{ profile.education.first.school | escape }}读人工智能硕士，今年研一。</p>
+  </header>
+  <aside>
+    {% if profile.education.size > 0 %}
+    <section id="education">
+      <h2>教育经历</h2>
+      <ol>
+        {% for item in profile.education %}
+          <li>
+            <h3>{{ item.school | escape }}</h3>
+            <p>{{ item.program | escape }}{% if item.period %} · {{ item.period | escape }}{% endif %}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+    <section id="contact">
+      <h2>联系我</h2>
+      <a href="mailto:{{ site.email }}">{% include icon.html name="email" %}{{ site.email }}</a>
+      <a href="https://github.com/{{ site.github_username }}">{% include icon.html name="github" %}GitHub · {{ site.github_username }}</a>
+    </section>
+  </aside>
+  <div class="prose">
+    <section id="research">
+      <h2>研究方向</h2>
+      <h3>多模态图像融合</h3>
+      <p>我从复现 CDDFuse 入手，最近特别关心遥感影像里的河流和湖泊。融合可见光和近红外影像后，如果小河道的轮廓看起来更清楚，模型提取的水体边界也会更准吗？我在<a href="{{ '/research/' | relative_url }}">研究页</a>整理了从输入配对到区域误差分析的笔记，也做了一个能动手试的配准实验。</p>
+      <h3>机器人感知与运动控制</h3>
+      <p>在<a href="{{ '/projects/' | relative_url }}#quadruped">四足机器人配送项目</a>中，我用 ROS 和 Gazebo 做仿真。我关心机器人在斜坡上俯仰、转弯时，怎样结合激光雷达、相机和惯性测量数据，及时绕开障碍物。</p>
+      <h3>工业视觉与边缘推理</h3>
+      <p>做<a href="{{ '/projects/' | relative_url }}#inspection">金属表面缺陷检测</a>时，我用过 YOLOv8 和 TensorRT。我想弄清楚，同一个模型在不同输入尺寸下会漏掉哪些缺陷，为了保留细节，设备又需要多花多少时间处理一张图。</p>
+    </section>
+    {% if profile.publications.size > 0 %}
+    <section id="publications">
+      <h2>论文与成果</h2>
+      {% for paper in profile.publications %}
+        <h3>{% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.title | escape }} ↗</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+        <p>{{ paper.authors | escape }}<br><em>{{ paper.venue | escape }}</em> · {{ paper.year | escape }}</p>
+      {% endfor %}
+    </section>
+    {% endif %}
+    <h2>研究之外</h2>
+    <p>我喜欢用 Python 解决日常的小麻烦。比如，想找一台合适的二手小主机时，可以用我写的<a href="{{ '/projects/' | relative_url }}#monitor">闲鱼蹲货助手</a>代替手动刷新。写这个工具时，最有意思的问题之一是<a href="{% post_url 2026/2026-12-21-price-alerts %}">怎样让它少打扰人</a>。</p>
+    <p>如果你也在做图像融合、机器人仿真，或者想交流开源工具的实现，欢迎<a href="mailto:{{ site.email }}">给我写信</a>。</p>
+    <details lang="en">
+      <summary>About me in English</summary>
+      <p>Hi, I’m {{ site.author }} ({{ site.initials }}). I’m a first-year master’s student in Artificial Intelligence at the Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences. I completed my undergraduate studies at Wenzhou University.</p>
+      <p>I’m exploring how combining infrared and visible images affects recognition. I’ve worked on quadruped delivery robots in ROS and Gazebo and on metal surface inspection using YOLOv8 and TensorRT. I also build Python tools for everyday tasks.</p>
+    </details>
+  </div>
 </article>

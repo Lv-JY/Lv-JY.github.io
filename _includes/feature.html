@@ -1,0 +1,13 @@
+<article class="feature">
+  <a href="{{ post.url | relative_url }}">
+    <div class="cover">
+      <img src="{{ '/assets/art/' | append: post.cover | append: '.webp' | relative_url }}" alt="" width="780" height="439" loading="lazy" decoding="async">
+    </div>
+    <div class="byline">
+      <span>{{ post.tags.first | escape }}</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    </div>
+    <h3>{{ post.short_title | default: post.title | escape | replace: "，", "，<wbr>" }}</h3>
+    <p>{{ post.subtitle | escape }}</p>
+  </a>
+</article>

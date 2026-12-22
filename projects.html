@@ -1,10 +1,10 @@
 ---
 layout: default
 title: 项目作品集
-description: 四足机器人配送、金属表面缺陷检测和开源工具的项目记录与实验思路。
+description: 多模态图像融合、四足机器人配送、金属表面缺陷检测和开源工具的项目记录与实验思路。
 permalink: /projects/
 ---
-<header class="portfolio-heading">
+<header class="page-head portfolio-heading">
   <p class="label">Selected projects</p>
   <h1>项目作品集</h1>
   <nav aria-label="项目索引">
@@ -32,9 +32,11 @@ permalink: /projects/
         <small>这是几何换算示例，无法据此判断模型能否检出划痕。</small>
       </div>
     {% endif %}
-    <h3>下一步想验证的问题</h3>
+    <h3>接下来想试什么</h3>
     <p>{{ project.next }}</p>
     <div class="references">
+      {% if project.demo %}<a href="{{ project.demo | relative_url }}">打开配准实验 →</a>{% endif %}
+      {% if project.source %}<a href="{{ project.source }}">CDDFuse 原始仓库 ↗</a>{% endif %}
       {% if project.repo %}<a href="https://github.com/{{ site.github_username }}/{{ project.repo }}">源代码 ↗</a>{% endif %}
       {% for post in site.posts %}
         {% if post.project == project.id %}<a href="{{ post.url | relative_url }}">{{ post.title }} →</a>{% endif %}

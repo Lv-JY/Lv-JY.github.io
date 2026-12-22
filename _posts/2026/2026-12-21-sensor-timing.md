@@ -1,5 +1,7 @@
 ---
 layout: post
+featured: 3
+cover: quadruped
 project: quadruped
 title: 机器人转弯时，差 50 毫秒有多远？
 subtitle: 用一道几何题估算传感器时间差带来的位置偏差，附一个可以在仿真中验证的方案。

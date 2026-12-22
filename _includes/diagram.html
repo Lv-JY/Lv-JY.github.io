@@ -1,5 +1,16 @@
 <svg class="diagram" viewBox="0 0 320 142" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {% case include.id %}
+  {% when 'fusion' %}
+    <g stroke-width="1.6">
+      <rect x="54" y="20" width="137" height="82" rx="5" fill="var(--paper)"/>
+      <path d="m55 80 34-29 36 29 23-25 41 31"/>
+      <circle cx="114" cy="41" r="9" fill="var(--accent)" stroke="none"/>
+      <rect x="126" y="40" width="137" height="82" rx="5" fill="var(--paper)"/>
+      <path d="m127 100 34-29 36 29 23-25 41 31"/>
+      <circle cx="186" cy="61" r="9" fill="var(--accent)" stroke="none"/>
+      <path d="M126 63V40h24m113 22V40h-23m-114 59v23h24m113-23v23h-23" stroke="var(--accent)" stroke-width="3"/>
+      <path d="m63 111 44 12m104-99 46 9" stroke-dasharray="3 6"/>
+    </g>
   {% when 'quadruped' %}
     <path d="M25 118h103l117-25h50" stroke-width="1.5"/>
     <g stroke-width="6" opacity=".5"><path d="m123 63-23 21 11 31m78-62-19 24 14 25"/></g>

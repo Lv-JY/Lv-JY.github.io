@@ -1,0 +1,21 @@
+<figure class="masks">
+  {% assign panels = "人工标注|仅可见光|融合后" | split: "|" %}
+  {% for title in panels %}
+    {% assign step = forloop.index %}
+    <div>
+      <div class="grid-mask" aria-hidden="true">
+        {% for r in (0..5) %}
+          {% for c in (0..7) %}
+            {% if c == 3 and r > 0 and r < 5 %}
+              {% if step == 3 and r < 4 %}<i class="miss">−</i>{% else %}<i class="pole"></i>{% endif %}
+            {% elsif step == 2 and r >= 2 and r <= 3 and c >= 5 %}
+              <i class="false">+</i>
+            {% else %}<i></i>{% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+      <strong>{{ title }}</strong>
+    </div>
+  {% endfor %}
+  <figcaption>实心格表示正确的细杆位置，+ 表示误报，− 表示漏检。</figcaption>
+</figure>

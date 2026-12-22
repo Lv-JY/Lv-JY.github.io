@@ -7,8 +7,10 @@ const prefix = 'ljy-blog-' + self.registration.scope + '-';
 const version = prefix + '{{ site.time | date: "%s" }}';
 const offline = new URL('offline.html', self.registration.scope).href;
 const shell = [
-  './', 'archive/', 'about/', 'projects/', 'offline.html', 'assets/site.css', 'assets/site.js',
-  'assets/arm.svg', 'assets/mark.svg', 'search.json', 'pwa/manifest.json',
+  {% for item in site.data.navigation %}{{ item.url | relative_url | jsonify }},
+  {% endfor %}{% for asset in site.static_files %}{% if asset.path contains '/assets/art/' %}{{ asset.path | relative_url | jsonify }},
+  {% endif %}{% endfor %}'offline.html', 'assets/site.css', 'assets/site.js', 'assets/search.js', 'assets/lab.js',
+  'assets/mark.svg', 'search.json', 'pwa/manifest.json',
   'pwa/icons/192.png', 'pwa/icons/512.png'
 ].map(path => new URL(path, self.registration.scope).href);
 const allowed = new Set([...shell,
@@ -37,6 +39,12 @@ self.addEventListener('activate', event => {
       await caches.delete(key);
     }
     await self.clients.claim();
+    // A first-time reader may land directly on a post before a worker controls it.
+    const windows = await self.clients.matchAll({type: 'window'});
+    const opened = new Set(windows.map(client => client.url.split(/[?#]/)[0]));
+    await Promise.allSettled([...opened]
+      .filter(url => allowed.has(url) && !shell.includes(url))
+      .map(url => cache.add(new Request(url, {cache: 'no-cache'}))));
   })());
 });
 
@@ -48,7 +56,7 @@ self.addEventListener('fetch', event => {
   if (!allowed.has(url.href)) return;
 
   // Prefer fresh content, even for previously read posts.
-  const response = fetch(request);
+  const response = request.mode === 'navigate' ? fetch(request, {cache: 'no-cache'}) : fetch(request);
   const cache = caches.open(version);
   event.waitUntil(response.then(async result => {
     if (result.ok && !result.redirected) {

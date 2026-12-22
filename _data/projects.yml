@@ -1,3 +1,14 @@
+- id: fusion
+  field: Image fusion
+  title: 红外与可见光图像融合
+  summary: 从 CDDFuse 复现到遥感水体提取，检查图像配对、空间对齐和识别结果。
+  tools: [CDDFuse, PyTorch, Python]
+  question: 融合图里看得更清楚的边缘，模型能分得更准吗？
+  work: 我从复现 CDDFuse 开始，检查红外和可见光样本如何按文件名配对、输出图像能否追溯到对应的输入。为了单独观察错位的影响，我用同一幅插画做了一个可以在浏览器里操作的配准实验。
+  next: 我想把可见光和近红外影像的对齐误差单独拿出来看。固定测试场景、分割器和预处理，逐步增加近红外影像的水平偏移，再分别检查开阔水面、岸线和狭窄河道上的预测变化。
+  demo: /research/#alignment
+  source: https://github.com/Zhaozixiang1228/MMIF-CDDFuse
+
 - id: quadruped
   field: Robotics
   title: 四足机器人配送

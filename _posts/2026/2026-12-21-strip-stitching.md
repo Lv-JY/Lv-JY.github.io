@@ -1,5 +1,7 @@
 ---
 layout: post
+featured: 2
+cover: stitch
 title: 拼一张长图，一个像素到底叠了几帧？
 subtitle: 用宽 6 列、每帧移动 2 列的例子，算清覆盖次数、加权平均和边界缺口。
 tags: [图像拼接, 计算机视觉, Python]

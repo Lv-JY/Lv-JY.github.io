@@ -1,0 +1,25 @@
+<figure class="river">
+  {% assign widths = "4,16" | split: "," %}
+  {% for value in widths %}
+    {% assign width = value | plus: 0 %}
+    <div class="cross-section" aria-hidden="true">
+      <strong>河宽 {{ width }} 像素</strong>
+      {% for shift in (1..2) %}
+        {% assign end = width | plus: shift %}
+        <div class="bank">
+          <span>{% if shift == 1 %}原位置{% else %}右移一格{% endif %}</span>
+          {% for column in (0..17) %}
+            {% if column < shift or column >= end %}
+              <i></i>
+            {% elsif column == 1 or column > width %}
+              <i class="edge"></i>
+            {% else %}
+              <i class="water"></i>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <figcaption>蓝绿色是两幅图共有的水面，橙色是只有一幅图覆盖的位置。右移一格后，两条河道各自重叠 3 格和 15 格。</figcaption>
+</figure>

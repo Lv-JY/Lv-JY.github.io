@@ -1,5 +1,9 @@
 ---
 layout: post
+project: fusion
+featured: 1
+cover: fusion
+short_title: 复现 CDDFuse，先检查图像配对
 title: 复现 CDDFuse，先看两张图能不能对上
 subtitle: 数量相同、文件同名、空间对齐是三件事。用两组文件名检查融合前最容易忽略的一步。
 tags: [多模态图像融合, 计算机视觉, Python]

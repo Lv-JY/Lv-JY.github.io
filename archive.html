@@ -2,20 +2,24 @@
 layout: default
 permalink: /archive/
 title: 文章归档
-description: 按关键词和标签查找技术笔记。
+description: 按关键词和标签搜索图像融合、机器人感知、深度学习与开发笔记。
 ---
 <section class="archive">
-  <p class="label">Archive</p>
-  <h1>文章归档</h1>
-  <form id="filters" hidden>
-    <input id="search" type="search" aria-label="搜索文章" placeholder="搜索标题、标签或正文…" autocomplete="off">
+  <header class="page-head">
+    <p class="label">Archive</p>
+    <h1>文章归档</h1>
+  </header>
+  <form id="filters" hidden role="search">
+    <label for="search">{% include icon.html name="search" %}
+      <input id="search" type="search" aria-label="搜索文章" placeholder="搜索标题、标签或正文…" autocomplete="off">
+    </label>
     <select id="tag" aria-label="筛选标签">
       <option value="">全部标签</option>
       {% assign tags = site.tags | sort %}
-      {% for pair in tags %}<option value="{{ pair[0] | escape }}">{{ pair[0] | escape }}</option>{% endfor %}
+      {% for pair in tags %}<option value="{{ pair[0] | escape }}">{{ pair[0] | escape }} ({{ pair[1].size }})</option>{% endfor %}
     </select>
     <button type="reset">重置</button>
   </form>
   <p id="count" role="status">共 {{ site.posts.size }} 篇文章</p>
-  {% for post in site.posts %}{% include entry.html %}{% endfor %}
+  {% for post in site.posts %}{% include entry.html level='h2' %}{% endfor %}
 </section>

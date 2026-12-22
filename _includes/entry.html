@@ -1,9 +1,11 @@
 <article class="entry" data-tags="{{ post.tags | jsonify | escape }}">
-  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-  <div>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-    <p>{{ post.subtitle | escape }}</p>
-    {% include tags.html tags=post.tags %}
+  <div class="byline">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    <span>{% include reading-time.html body=post.content %}</span>
   </div>
-  <span class="arrow" aria-hidden="true">↗</span>
+  {% assign level = include.level | default: 'h3' %}
+  <{{ level }}><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></{{ level }}>
+  <p>{{ post.subtitle | escape }}</p>
+  {% include tags.html tags=post.tags %}
+  {% include icon.html name="arrow" %}
 </article>

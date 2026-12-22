@@ -3,9 +3,13 @@ layout: default
 ---
 <article class="post">
   <header>
-    <a class="back" href="{{ '/archive/' | relative_url }}">← 文章归档</a>
-    <h1>{{ page.title | escape }}</h1>
-    <p>{{ page.author | default: site.author | escape }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time></p>
+    <a class="more" href="{{ '/archive/' | relative_url }}">{% include icon.html name='back' %} 文章归档</a>
+    <h1>{{ page.title | escape | replace: "，", "，<wbr>" }}</h1>
+    <div class="byline">
+      <a href="{{ '/about/' | relative_url }}">{{ page.author | default: site.author | escape }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      <span>{% include reading-time.html body=content %}</span>
+    </div>
     {% include tags.html tags=page.tags %}
   </header>
   <div class="reading">
@@ -14,12 +18,21 @@ layout: default
         <summary>文章目录</summary>
         <nav id="toc" aria-label="文章目录"></nav>
       </details>
+      <a class="more" href="#top">回到顶部 {% include icon.html name="up" %}</a>
     </aside>
-    <div class="prose">{{ content }}</div>
+    <div class="prose">{{ content | replace: '<pre ', '<pre tabindex="0" ' | replace: '<pre>', '<pre tabindex="0">' }}</div>
   </div>
-  {% assign next_post = page.next | default: page.previous %}
-  {% if next_post %}
+  {% if page.project %}
+    {% assign project = site.data.projects | where: 'id', page.project | first %}
+    {% if project %}
+      <a class="project-link" href="{{ '/projects/' | relative_url }}#{{ project.id }}">相关项目 · {{ project.title }} {% include icon.html name="arrow" %}</a>
+    {% endif %}
+  {% endif %}
+  {% assign topic = page.tags | first %}
+  {% assign related = site.tags[topic] | where_exp: 'item', 'item.url != page.url' | first %}
+  {% assign recommendation = related | default: page.next | default: page.previous %}
+  {% if recommendation %}
     <div class="section-head"><h2>继续阅读</h2></div>
-    {% assign post = next_post %}{% include entry.html %}
+    {% assign post = recommendation %}{% include entry.html %}
   {% endif %}
 </article>

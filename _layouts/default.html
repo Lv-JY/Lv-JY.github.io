@@ -13,47 +13,42 @@
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ summary | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/pwa/icons/512.png' | absolute_url }}">
+  {% assign art = page.cover | default: 'westlake' %}
+  <meta property="og:image" content="{{ '/assets/art/' | append: art | append: '.webp' | absolute_url }}">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  {% if page.layout == 'post' %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="manifest" href="{{ '/pwa/manifest.json' | relative_url }}">
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/pwa/icons/192.png' | relative_url }}">
   <script>
+    // Set the palette before loading CSS so the correct landscape is requested.
+    const palette = document.documentElement.dataset;
     try {
       const mode = localStorage.getItem('ljy-theme');
-      if (mode) document.documentElement.dataset.theme = mode;
+      if (mode === 'light' || mode === 'dark') palette.theme = mode;
     } catch {}
+    if (!palette.theme && matchMedia('(prefers-color-scheme: dark)').matches) {
+      palette.theme = 'dark';
+      palette.automatic = '';
+    }
   </script>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script defer src="{{ '/assets/search.js' | relative_url }}" data-index="{{ '/search.json' | relative_url }}"></script>
   <script defer src="{{ '/assets/site.js' | relative_url }}"{% if jekyll.environment == 'production' %} data-worker="{{ '/sw.js' | relative_url }}"{% endif %}></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="bar wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/mark.svg' | relative_url }}" width="34" height="34" alt="">{{ site.initials }}
-    </a>
-    <nav aria-label="主导航">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
-      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>项目</a>
-      <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>归档</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
-      <a href="{{ '/archive/#search' | relative_url }}" aria-label="搜索文章" title="搜索文章">
-        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      </a>
-      <button id="theme" hidden aria-label="切换深色模式">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
-    </nav>
-  </header>
-  <main id="main" class="wrap">{{ content }}</main>
+  {% include nav.html %}
+  <main id="main"{% unless page.home %} class="wrap"{% endunless %}>{{ content }}</main>
   <footer class="wrap">
     <span>© {{ site.time | date: "%Y" }} {{ site.author }}</span>
-    <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    <a href="#top">回到顶部 ↑</a>
+    <a href="https://github.com/{{ site.github_username }}">{% include icon.html name="github" %} GitHub</a>
+    <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %} RSS</a>
+    <a href="#top" aria-label="回到顶部">{% include icon.html name="up" %}</a>
   </footer>
+  {% include quick-search.html %}
 </body>
 </html>
